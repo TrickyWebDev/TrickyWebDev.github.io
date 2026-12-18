@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07090f">
+    <title>TrickyWebDev | Modern Web Developer</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('twd-theme');
+                var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+                document.documentElement.setAttribute('data-theme', theme);
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', theme === 'light' ? '#efe7d6' : '#07090f');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="./twd_logo.png">
+
+    <!-- Three.js & GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+
+    <!-- Lightweight 3D Background Canvas -->
+    <canvas id="bg-3d-canvas"></canvas>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-left">
+            <button id="menu-btn" class="sidebar-toggle">☰ <span class="menu">Menu</span></button>
+            <a href="index.html" class="brand-wrap">
+                <img src="./twd_logo.png" alt="TWD Logo" width="52" height="52">
+                <span class="brand-name"><span class="highlight">T</span>ricky<span class="highlight">W</span>eb<span class="highlight">D</span>ev</span>
+            </a>
+        </div>
+        <div class="nav-right">
+            <nav class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Work</a>
+                <a href="#contact" class="btn-nav">Hire Me</a>
+            </nav>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+                <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path>
+                    <path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="m6.34 17.66-1.41 1.41"></path>
+                    <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+                <svg class="theme-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-text gsap-hero">
+            <h1>Building <span class="gradient-text">Ultra-Fast</span> &amp; Beautiful Websites</h1>
+            <p>Hi, I'm <strong>PRAYRIT</strong>. I turn local business ideas into high-converting, modern, and mobile-ready web experiences.</p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn-primary">My Works <i class="fa-solid fa-arrow-right"></i></a>
+                <button id="lets-talk-btn" class="btn-secondary">Let's Talk</button>
+            </div>
+        </div>
+
+        <!-- VS Code Real Editor Card -->
+        <div class="hero-card gsap-hero">
+            <div class="glass-box tilt-card">
+                <div class="code-header">
+                    <div class="mac-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="vscode-tab active">
+                        <span class="tab-icon">{ }</span>
+                        <span class="filename">developer.info</span>
+                    </div>
+                </div>
+
+                <div class="code-body">
+                    <div class="line-numbers">
+                        <span>1</span>
+                        <span>2</span>
+                        <span>3</span>
+                        <span>4</span>
+                        <span>5</span>
+                        <span>6</span>
+                    </div>
+                    <div class="code-content">
+                        <pre><code>{
+  <span class="key">"nAME"</span>   :   <span class="str">"Prayrit Rajput"</span>,
+  <span class="key">"rOLE"</span>   :   <span class="str">"Full-Stack Web Dev"</span>,
+  <span class="key">"sKILLS"</span>   :   [<span class="str">"HTML5"</span>, <span class="str">"CSS3"</span>, <span class="str">"JavaScript"</span>],
+  <span class="key">"sTATUS"</span>   :   <span class="str">"Ready to Scale Businesses 🚀"</span>
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title gsap-reveal">About Me</h2>
+        <div class="about-card glass-card tilt-card gsap-reveal">
+            <p>I am a passionate Web Developer focused on helping small and local businesses (Gyms, Coaching Centers, Clinics, Cafes etc.) establish a premium online presence. I deliver clean source code, responsive designs, and ultra-fast page speeds.</p>
+            <div class="skills-tags">
+                <span class="tag" onclick="window.open('https://en.wikipedia.org/wiki/HTML5', '_blank')"><i class="fa-brands fa-html5"></i> HTML5</span>
+                <span class="tag" onclick="window.open('https://en.wikipedia.org/wiki/CSS#CSS_3', '_blank')"><i class="fa-brands fa-css3-alt"></i> CSS3 Modern Layouts</span>
+                <span class="tag" onclick="window.open('https://en.wikipedia.org/wiki/JavaScript', '_blank')"><i class="fa-brands fa-js"></i> JavaScript ES6+</span>
+                <span class="tag" onclick="window.open('https://en.wikipedia.org/wiki/Responsive_web_design', '_blank')"><i class="fa-solid fa-mobile-screen"></i> Responsive UI</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2 class="section-title gsap-reveal">What I Offer</h2>
+        <div class="grid-3">
+            <div class="service-card glass-card tilt-card gsap-reveal">
+                <div class="icon-wrapper"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3>Custom Web Design</h3>
+                <p>Tailored layouts designed specifically for your brand identity. Zero cookie-cutter boring designs.</p>
+            </div>
+            <div class="service-card glass-card tilt-card gsap-reveal">
+                <div class="icon-wrapper"><i class="fa-solid fa-mobile-button"></i></div>
+                <h3>100% Mobile Responsive</h3>
+                <p>Websites that look stunning on iPhones, Android devices, tablets, and desktop displays.</p>
+            </div>
+            <div class="service-card glass-card tilt-card gsap-reveal">
+                <div class="icon-wrapper"><i class="fa-solid fa-rocket"></i></div>
+                <h3>Lightning Fast Speed</h3>
+                <p>Clean and lightweight code structure ensuring sub-second loading time for maximum conversions.</p>
+            </div>
+        </div>
+
+        <div class="services-btn-wrap">
+            <a href="services.html" class="btn-secondary btn-services">Services we provide <i class="fa-solid fa-up-right-from-square"></i></a>
+        </div>
+    </section>
+
+    <!-- Projects / Work Showcase -->
+    <section id="projects" class="projects">
+        <h2 class="section-title gsap-reveal">Client-Ready Templates</h2>
+        <div class="grid-2">
+            <div class="project-card glass-card tilt-card gsap-reveal" onclick="window.open('PROJECT_1_DEMO_URL', '_blank')">
+                <div class="project-banner">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="project-info">
+                    <span class="category">Education</span>
+                    <h3>Coaching Institute Template</h3>
+                    <p>Features course listings, fee structure breakdown, student reviews, and instant lead inquiry form.</p>
+                    <a href="PROJECT_1_DEMO_URL" target="_blank" class="project-link">Live Preview <i class="fa-solid fa-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+            <div class="project-card glass-card tilt-card gsap-reveal" onclick="window.open('https://rajput-twd.github.io/ironworks-athletic-club/', '_blank')">
+                <div class="project-banner dark-blue">
+                    <i class="fa-solid fa-dumbbell"></i>
+                </div>
+                <div class="project-info">
+                    <span class="category">Fitness &amp; Health</span>
+                    <h3>Gym &amp; Fitness Studio</h3>
+                    <p>Dark-themed luxury interface with interactive membership cards, trainer showcase, and contact integration.</p>
+                    <a href="https://rajput-twd.github.io/ironworks-athletic-club/" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">Live Preview <i class="fa-solid fa-up-right-from-square"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-wrapper glass-card gsap-reveal">
+            <h2 class="section-title">Ready to Elevate Your Business?</h2>
+            <p>Get in touch today for a free consultation or project quote.</p>
+
+            <div class="contact-links">
+                <a href="https://wa.me/9520590645" target="_blank" class="btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp Me
+                </a>
+                <a href="https://mail.google.com/mail/?view=cm&to=mahadev7448@yopmail.com" target="_blank" class="btn-email">
+                    <i class="fa-solid fa-envelope"></i> Email Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Let's Talk Pop-Up Modal -->
+    <div id="contact-modal" class="modal">
+        <div class="modal-content glass-card">
+            <span id="close-contact" class="close-btn">&times;</span>
+            <h2>Let's Build Something Great!</h2>
+            <p>Fill your details and project requirements:</p>
+
+            <form id="pop-contact-form" action="https://formspree.io/f/xqpqvjyp" method="POST">
+                <div class="input-group">
+                    <label for="user-name">Your Name</label>
+                    <input type="text" id="user-name" name="name" placeholder="Your Full Name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="user-phone">Mobile Number</label>
+                    <input type="tel" pattern="[0-9]{10}" maxlength="10" id="user-phone" name="phone" placeholder="10-digit Mobile No." required>
+                </div>
+
+                <div class="input-group">
+                    <label for="user-email">Your Email</label>
+                    <input type="email" id="user-email" name="email" placeholder="example@gmail.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="project-details">Work Details</label>
+                    <textarea id="project-details" name="work_details" rows="4" placeholder="Describe your project, features required, budget etc." required></textarea>
+                </div>
+
+                <div class="consent-group">
+                    <input type="checkbox" id="privacy-consent" required>
+                    <label for="privacy-consent">I agree to the <a href="#privacy-modal" id="form-open-privacy">Privacy Policy</a>.</label>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <span id="close-sidebar" class="close-btn">&times;</span>
+        <h3>TrickyWebDev</h3>
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#privacy-modal" id="open-privacy">-Privacy Policy-</a>
+        <a href="#terms-modal" id="open-terms">-Terms &amp; Conditions-</a>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacy-modal" class="policy-modal">
+        <div class="policy-content">
+            <span id="close-privacy" class="close-btn">&times;</span>
+            <h2>Privacy Policy</h2>
+            <p>At <strong>TrickyWebDev (TWD)</strong>, we respect your privacy. When you fill out our project inquiry form (Name, Mobile Number, Email, and Work Details), we collect this information solely to contact you and discuss your website project.</p>
+            <ul>
+                <li>We do <strong>not</strong> sell, rent, or share your personal details with third parties.</li>
+                <li>We do <strong>not</strong> use tracking cookies or store sensitive financial data on our servers.</li>
+                <li>You can request deletion of your inquiry details anytime by emailing us directly.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Terms and Conditions Modal -->
+    <div id="terms-modal" class="tc-modal">
+        <div class="tc-content">
+            <span id="close-terms" class="close-btn">&times;</span>
+            <h2>Terms &amp; Conditions</h2>
+            <p>Welcome to <strong>TrickyWebDev (TWD)</strong>. By accessing our website or requesting our web development services, you agree to the following terms:</p>
+            <ul>
+                <li>All website designs, features, and timelines should be finalized before starting the project.</li>
+                <li>An advance deposit is required to begin work, with the remaining balance payable upon final delivery.</li>
+                <li>Once full payment is completed, ownership of the custom website code transfers to the client.</li>
+                <li>Any changes to the website's design or functionality can be requested within 4 months; after 4 months, a charge of Rs. 200 per change applies.</li>
+                <li>Fixing any issues or bugs in the website or its functionality is free for life.</li>
+                <li>The client receives only the frontend and backend of the website on the finalized price, while deployment and domain registration are separate, offered either for <strong>free</strong>, or as a <strong>paid</strong> option with a custom domain at an additional cost.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 <strong>TrickyWebDev</strong>. Built with speed and passion.</p>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

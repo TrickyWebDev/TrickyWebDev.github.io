@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07090f" />
+    <title>Services &amp; Plans | TrickyWebDev</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('twd-theme');
+                var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+                document.documentElement.setAttribute('data-theme', theme);
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', theme === 'light' ? '#efe7d6' : '#07090f');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="./twd_logo.png">
+
+    <!-- Three.js & GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</head>
+
+<body class="subpage-body">
+    <!-- Lightweight 3D Background Canvas -->
+    <canvas id="bg-3d-canvas"></canvas>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="index.html" id="back-btn" class="back"><i class="fa-solid fa-arrow-left"></i> <span class="menu">Back To Home</span></a>
+            <a href="services.html" class="brand-wrap">
+                <img src="./twd_logo.png" alt="TWD Logo" width="52" height="52">
+                <span class="brand-name"><span class="highlight">T</span>ricky<span class="highlight">W</span>eb<span class="highlight">D</span>ev</span>
+            </a>
+        </div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+                <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path>
+                    <path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="m6.34 17.66-1.41 1.41"></path>
+                    <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+                <svg class="theme-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="services-shell">
+        <!-- Hero Intro & Quick Step Progress -->
+        <section class="services-hero services-intro">
+            <span class="step-pill"><i class="fa-solid fa-layer-group"></i> Two-Part Plan Builder</span>
+            <h1>Services &amp; Plans</h1>
+            <p class="subpage-lead">Select one Service Plan and one Domain Plan below to build your setup, then pick how you want to reach out.</p>
+
+            <nav class="builder-steps-nav" aria-label="Plan selection steps">
+                <a href="#service-plans" class="builder-step-chip" id="step-chip-service">
+                    <span class="step-num">01</span>
+                    <span class="step-label">Service Plan</span>
+                    <i class="fa-solid fa-check step-done-icon" aria-hidden="true"></i>
+                </a>
+                <a href="#domain-plans" class="builder-step-chip" id="step-chip-domain">
+                    <span class="step-num">02</span>
+                    <span class="step-label">Domain Plan</span>
+                    <i class="fa-solid fa-check step-done-icon" aria-hidden="true"></i>
+                </a>
+                <a href="#connect-handoff" class="builder-step-chip" id="step-chip-connect">
+                    <span class="step-num">03</span>
+                    <span class="step-label">Summary &amp; Connect</span>
+                    <i class="fa-solid fa-arrow-down step-done-icon" aria-hidden="true"></i>
+                </a>
+            </nav>
+        </section>
+
+        <!-- Part 1: Service Plans -->
+        <section id="service-plans" class="selection-section services-page" aria-labelledby="service-plans-heading">
+            <div class="section-heading-row">
+                <div>
+                    <span class="section-kicker">Step 01 · Website Build</span>
+                    <h2 id="service-plans-heading">Service Plans</h2>
+                    <p class="subpage-lead">Hey! We have different kinds of plans for your website. Click one to select.</p>
+                </div>
+                <span class="selection-state-pill" id="service-selection-badge">Select 1 Plan</span>
+            </div>
+
+            <div class="plans-grid" role="radiogroup" aria-label="Service Plans">
+                <article class="plan-card glass-card" role="radio" aria-checked="false" tabindex="0"
+                    data-group="service"
+                    data-category="Service Plan"
+                    data-plan-name="Static Presence"
+                    data-plan-tag="Starter"
+                    data-plan-price="₹xxx"
+                    aria-label="Select Static Presence Starter Service Plan">
+                    <div class="plan-top">
+                        <div class="plan-top-row">
+                            <span class="plan-tag">Starter</span>
+                            <span class="plan-selected-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                        </div>
+                        <h3>Static Presence</h3>
+                        <p>Ideal for local businesses, portfolios, and clean landing pages.</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> Responsive HTML, CSS &amp; JS build</li>
+                        <li><i class="fa-solid fa-check"></i> Smooth motion &amp; clean typography</li>
+                        <li><i class="fa-solid fa-check"></i> Mobile Responsive</li>
+                    </ul>
+                    <div class="plan-footer">
+                        <span class="plan-price">₹xxx</span>
+                        <span class="plan-select-pill">
+                            <span class="pill-default">Select Plan</span>
+                            <span class="pill-active"><i class="fa-solid fa-circle-check"></i> Selected</span>
+                        </span>
+                    </div>
+                </article>
+
+                <article class="plan-card glass-card featured-plan" role="radio" aria-checked="false" tabindex="0"
+                    data-group="service"
+                    data-category="Service Plan"
+                    data-plan-name="Custom & Interactive"
+                    data-plan-tag="Recommended"
+                    data-plan-price="₹xxx"
+                    aria-label="Select Custom and Interactive Recommended Service Plan">
+                    <div class="plan-top">
+                        <div class="plan-top-row">
+                            <span class="plan-tag">Recommended</span>
+                            <span class="plan-selected-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                        </div>
+                        <h3>Custom &amp; Interactive</h3>
+                        <p>Built for brands wanting tailored UI, motion polish, and inquiry workflows.</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> Custom layout &amp; interactive sections</li>
+                        <li><i class="fa-solid fa-check"></i> Form / inquiry automation integration</li>
+                        <li><i class="fa-solid fa-check"></i> 4 months free edits + lifetime bug fixes</li>
+                    </ul>
+                    <div class="plan-footer">
+                        <span class="plan-price">₹xxx</span>
+                        <span class="plan-select-pill">
+                            <span class="pill-default">Select Plan</span>
+                            <span class="pill-active"><i class="fa-solid fa-circle-check"></i> Selected</span>
+                        </span>
+                    </div>
+                </article>
+
+                <article class="plan-card glass-card" role="radio" aria-checked="false" tabindex="0"
+                    data-group="service"
+                    data-category="Service Plan"
+                    data-plan-name="Tailored Build"
+                    data-plan-tag="Scale"
+                    data-plan-price="₹xxx"
+                    aria-label="Select Tailored Build Scale Service Plan">
+                    <div class="plan-top">
+                        <div class="plan-top-row">
+                            <span class="plan-tag">Scale</span>
+                            <span class="plan-selected-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                        </div>
+                        <h3>Tailored Build</h3>
+                        <p>For multi-page platforms, custom flows, and specific technical needs.</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> Multi-page architecture &amp; custom UI</li>
+                        <li><i class="fa-solid fa-check"></i> Custom logic &amp; integration support</li>
+                        <li><i class="fa-solid fa-check"></i> Priority tuning &amp; clear change terms</li>
+                    </ul>
+                    <div class="plan-footer">
+                        <span class="plan-price">₹xxx</span>
+                        <span class="plan-select-pill">
+                            <span class="pill-default">Select Plan</span>
+                            <span class="pill-active"><i class="fa-solid fa-circle-check"></i> Selected</span>
+                        </span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Part 2: Domain Plans -->
+        <section id="domain-plans" class="selection-section domain-page" aria-labelledby="domain-plans-heading">
+            <div class="section-heading-row">
+                <div>
+                    <span class="section-kicker">Step 02 · Domain &amp; Hosting</span>
+                    <h2 id="domain-plans-heading">Domain Plans</h2>
+                    <p class="subpage-lead">Hey! We offer three plans for Domain and Hosting of your website. Click one to select.</p>
+                </div>
+                <span class="selection-state-pill" id="domain-selection-badge">Select 1 Plan</span>
+            </div>
+
+            <div class="plans-grid" role="radiogroup" aria-label="Domain Plans">
+                <article class="plan-card glass-card" role="radio" aria-checked="false" tabindex="0"
+                    data-group="domain"
+                    data-category="Domain Plan"
+                    data-plan-name="Self-Dependent"
+                    data-plan-tag="Free"
+                    data-plan-price="Free"
+                    aria-label="Select Self-Dependent Free Domain Plan">
+                    <div class="plan-top">
+                        <div class="plan-top-row">
+                            <span class="plan-tag">Free</span>
+                            <span class="plan-selected-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                        </div>
+                        <h3>Self-Dependent</h3>
+                        <p>Full source delivery when you prefer managing your own domain and hosting.</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> We build the frontend and backend</li>
+                        <li><i class="fa-solid fa-check"></i> You handle your own domain and hosting</li>
+                        <li><i class="fa-solid fa-check"></i> We don't manage domain or hosting accounts</li>
+                    </ul>
+                    <div class="plan-footer">
+                        <span class="plan-price">Free</span>
+                        <span class="plan-select-pill">
+                            <span class="pill-default">Select Plan</span>
+                            <span class="pill-active"><i class="fa-solid fa-circle-check"></i> Selected</span>
+                        </span>
+                    </div>
+                </article>
+
+                <article class="plan-card glass-card" role="radio" aria-checked="false" tabindex="0"
+                    data-group="domain"
+                    data-category="Domain Plan"
+                    data-plan-name="Normal"
+                    data-plan-tag="Free"
+                    data-plan-price="Free"
+                    aria-label="Select Normal Free Domain Plan">
+                    <div class="plan-top">
+                        <div class="plan-top-row">
+                            <span class="plan-tag">Free</span>
+                            <span class="plan-selected-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                        </div>
+                        <h3>Normal</h3>
+                        <p>Zero-hassle launch hosted on a managed third-party URL without domain fees.</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> We build both the frontend and backend</li>
+                        <li><i class="fa-solid fa-check"></i> We handle the domain and hosting setup</li>
+                        <li><i class="fa-solid fa-check"></i> Your site runs on a third-party hosting URL rather than a custom professional domain</li>
+                    </ul>
+                    <div class="plan-footer">
+                        <span class="plan-price">Free</span>
+                        <span class="plan-select-pill">
+                            <span class="pill-default">Select Plan</span>
+                            <span class="pill-active"><i class="fa-solid fa-circle-check"></i> Selected</span>
+                        </span>
+                    </div>
+                </article>
+
+                <article class="plan-card glass-card featured-plan" role="radio" aria-checked="false" tabindex="0"
+                    data-group="domain"
+                    data-category="Domain Plan"
+                    data-plan-name="Custom Domain"
+                    data-plan-tag="Paid"
+                    data-plan-price="₹xxx - ₹xxx"
+                    aria-label="Select Custom Domain Paid Domain Plan">
+                    <div class="plan-top">
+                        <div class="plan-top-row">
+                            <span class="plan-tag">Paid</span>
+                            <span class="plan-selected-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                        </div>
+                        <h3>Custom Domain</h3>
+                        <p>End-to-end build, deployment, and a branded custom domain for your business.</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> We build both the frontend and backend</li>
+                        <li><i class="fa-solid fa-check"></i> We handle domain and hosting setup</li>
+                        <li><i class="fa-solid fa-check"></i> We provide a professional custom domain</li>
+                    </ul>
+                    <div class="plan-footer">
+                        <span class="plan-price">₹xxx - ₹xxx</span>
+                        <span class="plan-select-pill">
+                            <span class="pill-default">Select Plan</span>
+                            <span class="pill-active"><i class="fa-solid fa-circle-check"></i> Selected</span>
+                        </span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Part 3: Live Combination Summary + Three Action Buttons + Dynamic Handoff -->
+        <section id="connect-handoff" class="handoff-section" aria-labelledby="summary-heading">
+            <div class="combo-summary-card glass-card" aria-live="polite">
+                <div class="combo-summary-header">
+                    <div>
+                        <span class="section-kicker">Step 03 · Live Combination Summary</span>
+                        <h2 id="summary-heading">Your Selected Setup</h2>
+                    </div>
+                    <div class="combo-header-actions">
+                        <span class="combo-status-badge" id="combo-status-badge">0 / 2 Selected</span>
+                        <button type="button" id="clear-selection-btn" class="btn-clear-selection" hidden>
+                            <i class="fa-solid fa-rotate-left"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="combo-slots">
+                    <div class="combo-slot" id="summary-service-slot">
+                        <div class="combo-slot-label">Service Plan</div>
+                        <div class="combo-slot-body">
+                            <strong id="summary-service-name" class="combo-placeholder">Not selected yet</strong>
+                            <div class="combo-slot-meta">
+                                <span id="summary-service-tag" class="plan-tag" hidden></span>
+                                <span id="summary-service-price" class="combo-price" hidden></span>
+                            </div>
+                        </div>
+                        <a href="#service-plans" class="combo-slot-jump" id="jump-service-btn">Choose <i class="fa-solid fa-arrow-up"></i></a>
+                    </div>
+
+                    <div class="combo-plus" aria-hidden="true">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+
+                    <div class="combo-slot" id="summary-domain-slot">
+                        <div class="combo-slot-label">Domain Plan</div>
+                        <div class="combo-slot-body">
+                            <strong id="summary-domain-name" class="combo-placeholder">Not selected yet</strong>
+                            <div class="combo-slot-meta">
+                                <span id="summary-domain-tag" class="plan-tag" hidden></span>
+                                <span id="summary-domain-price" class="combo-price" hidden></span>
+                            </div>
+                        </div>
+                        <a href="#domain-plans" class="combo-slot-jump" id="jump-domain-btn">Choose <i class="fa-solid fa-arrow-up"></i></a>
+                    </div>
+                </div>
+
+                <!-- Three Action Buttons -->
+                <div class="handoff-buttons-wrap">
+                    <p class="handoff-prompt">Choose a channel below to share your selected combination:</p>
+                    <div class="handoff-actions" role="group" aria-label="Contact channel options">
+                        <button type="button" class="action-channel-btn action-wa" data-channel="whatsapp" aria-expanded="false" aria-controls="handoff-drawer">
+                            <span class="action-icon-box"><i class="fa-brands fa-whatsapp"></i></span>
+                            <span class="action-btn-label">Message me</span>
+                        </button>
+
+                        <button type="button" class="action-channel-btn action-email" data-channel="email" aria-expanded="false" aria-controls="handoff-drawer">
+                            <span class="action-icon-box"><i class="fa-solid fa-envelope"></i></span>
+                            <span class="action-btn-label">Email me</span>
+                        </button>
+
+                        <button type="button" class="action-channel-btn action-ig" data-channel="instagram" aria-expanded="false" aria-controls="handoff-drawer">
+                            <span class="action-icon-box"><i class="fa-brands fa-instagram"></i></span>
+                            <span class="action-btn-label">Dm me</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Smooth Dynamic Contact Field & Handoff Drawer -->
+                <div id="handoff-drawer" class="handoff-drawer" aria-hidden="true">
+                    <div class="handoff-drawer-inner">
+                        <div class="handoff-drawer-card">
+                            <div class="handoff-drawer-top">
+                                <div class="handoff-channel-heading">
+                                    <span id="handoff-channel-badge" class="plan-tag">WhatsApp</span>
+                                    <h3 id="handoff-channel-title">Send via WhatsApp</h3>
+                                </div>
+                                <button type="button" id="close-handoff-drawer" class="handoff-close-btn" aria-label="Collapse contact panel">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+
+                            <!-- Missing Plan Alert (Non-blocking inline banner) -->
+                            <div id="missing-plan-banner" class="missing-plan-banner" hidden role="status">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span id="missing-plan-text">Please select both a Service Plan and a Domain Plan above before sending.</span>
+                            </div>
+
+                            <!-- Required Shared Inquiry Context -->
+                            <div class="handoff-optional-grid">
+                                <div class="handoff-field">
+                                    <label for="inquiry-client-name">Your Name <span class="required-star">*</span></label>
+                                    <input type="text" id="inquiry-client-name" placeholder="e.g. Rahul Sharma" autocomplete="name" required />
+                                </div>
+                                <div class="handoff-field">
+                                    <label for="inquiry-client-notes">Business / Project Name <span class="required-star">*</span></label>
+                                    <input type="text" id="inquiry-client-notes" placeholder="e.g. Gym website, 5 pages, quick launch" required />
+                                </div>
+                            </div>
+
+                            <!-- Channel 1: WhatsApp Flow -->
+                            <div class="channel-flow-panel" data-panel="whatsapp" hidden>
+                                <div class="handoff-field">
+                                    <label for="wa-user-number">Your WhatsApp Number <span class="required-star">*</span></label>
+                                    <input type="tel" id="wa-user-number" inputmode="tel" maxlength="16" placeholder="e.g. 9876543210 or +91 9876543210" autocomplete="tel" />
+                                </div>
+
+                                <div class="handoff-preview-box">
+                                    <div class="handoff-preview-label">
+                                        <span><i class="fa-brands fa-whatsapp"></i> Pre-filled WhatsApp Message Preview</span>
+                                    </div>
+                                    <pre id="wa-message-preview" class="handoff-preview-text"></pre>
+                                </div>
+
+                                <div class="handoff-submit-row">
+                                    <button type="button" id="wa-launch-btn" class="btn-handoff btn-handoff-wa">
+                                        <i class="fa-brands fa-whatsapp"></i> Open WhatsApp Chat
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Channel 2: Email Flow -->
+                            <div class="channel-flow-panel" data-panel="email" hidden>
+                                <div class="handoff-field">
+                                    <label for="email-user-id">Your Email ID <span class="required-star">*</span></label>
+                                    <input type="email" id="email-user-id" placeholder="e.g. yourname@example.com" autocomplete="email" />
+                                </div>
+
+                                <div class="handoff-preview-box">
+                                    <div class="handoff-preview-label">
+                                        <span><i class="fa-solid fa-envelope"></i> Email Draft Summary</span>
+                                    </div>
+                                    <pre id="email-message-preview" class="handoff-preview-text"></pre>
+                                </div>
+
+                                <div class="handoff-submit-row">
+                                    <button type="button" id="email-launch-btn" class="btn-handoff btn-handoff-email">
+                                        <i class="fa-solid fa-paper-plane"></i> Open Email Draft
+                                    </button>
+                                    <button type="button" id="email-copy-btn" class="btn-handoff-secondary">
+                                        <i class="fa-regular fa-copy"></i> Copy Summary
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Channel 3: Instagram DM Flow -->
+                            <div class="channel-flow-panel" data-panel="instagram" hidden>
+                                <div class="handoff-field">
+                                    <label for="ig-user-id">Your Instagram ID <span class="required-star">*</span></label>
+                                    <input type="text" id="ig-user-id" placeholder="e.g. @your_instagram_handle" autocomplete="username" />
+                                </div>
+
+                                <div class="handoff-preview-box">
+                                    <div class="handoff-preview-label">
+                                        <span><i class="fa-brands fa-instagram"></i> Copyable Inquiry Message</span>
+                                    </div>
+                                    <textarea id="ig-message-box" class="handoff-copy-textarea" rows="6" readonly aria-label="Copyable Instagram inquiry message"></textarea>
+                                </div>
+
+                                <div class="handoff-submit-row">
+                                    <button type="button" id="ig-copy-btn" class="btn-handoff btn-handoff-ig-copy">
+                                        <i class="fa-regular fa-copy"></i> Copy Inquiry Message
+                                    </button>
+                                    <a id="ig-profile-link" href="https://www.instagram.com/_rajputana_7448_/" target="_blank" rel="noopener noreferrer" class="btn-handoff btn-handoff-ig">
+                                        <i class="fa-brands fa-instagram"></i> Open Instagram Profile
+                                    </a>
+                                </div>
+                            </div>
+
+                            <p id="handoff-feedback" class="handoff-feedback" aria-live="polite" hidden></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>TrickyWebDev</strong>. Built with speed and passion.</p>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="services.js"></script>
+</body>
+</html>
